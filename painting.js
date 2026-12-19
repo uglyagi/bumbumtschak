@@ -23,15 +23,15 @@ export const DEFAULT_PALETTE = [
 ];
 export const BUCKET_COLOR_IDS = ['yellow', 'red', 'green', 'blue', 'pink', 'white'];
 export const WORLD_COLOR_IDS = {
-  sky: 'blue-light', water: 'blue-dark', grass: 'green-light', path: 'yellow-light', sun: 'yellow',
-  'cloud-0': 'white', 'cloud-1': 'white',
-  'radio-wall': 'pink-light', 'radio-roof': 'red-dark', 'radio-lower': 'blue',
-  'concert-wall': 'blue-light', 'concert-roof': 'red-light',
-  'concert-door': 'white', 'concert-poster-left': 'pink', 'concert-poster-right': 'green',
-  'home-wall': 'yellow-light', 'home-roof': 'red', 'home-door': 'blue', 'home-trim': 'blue',
-  'office-wall': 'white', 'office-roof': 'red-dark', 'office-door': 'pink',
-  'office-window-left': 'green', 'office-window-right': 'green', 'help-sign': 'yellow',
-  'stage-wall': 'white', 'stage-roof': 'red-light',
+  sky: 'white', water: 'white', grass: 'white', path: 'white', sun: 'white',
+  'cloud-0': 'white', 'cloud-1': 'white', 'cloud-2': 'white', 'cloud-3': 'white',
+  'radio-wall': 'white', 'radio-roof': 'white', 'radio-lower': 'white',
+  'concert-wall': 'white', 'concert-roof': 'white',
+  'concert-door': 'white', 'concert-poster-left': 'white', 'concert-poster-right': 'white',
+  'home-wall': 'white', 'home-roof': 'white', 'home-door': 'white', 'home-trim': 'white',
+  'office-wall': 'white', 'office-roof': 'white', 'office-door': 'white',
+  'office-window-left': 'white', 'office-window-right': 'white', 'help-sign': 'white',
+  'stage-wall': 'white', 'stage-roof': 'white',
 };
 export const PALETTE_LIMIT = 30;
 export const PAINT_PAGE_SIZE = 6;
@@ -50,20 +50,20 @@ export const bucketColors = (palette = DEFAULT_PALETTE) => BUCKET_COLOR_IDS.map(
 export const paintSlots = (palette, page = 0) => bucketColors(palette).slice(page * PAINT_PAGE_SIZE, (page + 1) * PAINT_PAGE_SIZE).map((color, i) => ({ ...color, x: 1020 + i % 3 * 145, y: 790 + Math.floor(i / 3) * 110 }));
 export const paintPages = palette => Math.max(1, Math.ceil(bucketColors(palette).length / PAINT_PAGE_SIZE));
 export const FLOWERS = [
-  [445, 560, '#ff87ce', 35], [105, 610, '#fff20b', 43], [1090, 595, '#ff87ce', 40],
-  [1385, 600, '#fff20b', 33], [1030, 920, '#fff20b', 44], [640, 800, '#ff87ce', 36],
-  [400, 940, '#ff87ce', 36], [700, 955, '#ff87ce', 50], [450, 255, '#fff20b', 38],
-  [1200, 150, '#ff87ce', 40], [120, 350, '#ff87ce', 32],
-  [245, 165, '#fff20b', 30], [430, 100, '#ff87ce', 28], [505, 390, '#fff20b', 28],
-  [665, 540, '#ff87ce', 32], [1115, 735, '#fff20b', 32], [1145, 940, '#ff87ce', 30],
-  [185, 825, '#fff20b', 28], [1460, 425, '#ff87ce', 32],
-  [-180, 290, '#fff20b', 35], [-160, 770, '#ff87ce', 34], [1710, 360, '#ff87ce', 35], [890, 900, '#fff20b', 38],
+  [445, 560, '#ffffff', 35], [105, 610, '#ffffff', 43], [1090, 595, '#ffffff', 40],
+  [1385, 600, '#ffffff', 33], [1030, 920, '#ffffff', 44], [640, 800, '#ffffff', 36],
+  [400, 940, '#ffffff', 36], [700, 955, '#ffffff', 50], [450, 255, '#ffffff', 38],
+  [1200, 150, '#ffffff', 40], [120, 350, '#ffffff', 32],
+  [245, 165, '#ffffff', 30], [430, 100, '#ffffff', 28], [505, 390, '#ffffff', 28],
+  [665, 540, '#ffffff', 32], [1115, 735, '#ffffff', 32], [1145, 940, '#ffffff', 30],
+  [185, 825, '#ffffff', 28], [1460, 425, '#ffffff', 32],
+  [-180, 290, '#ffffff', 35], [-160, 770, '#ffffff', 34], [1710, 360, '#ffffff', 35], [890, 900, '#ffffff', 38],
 ].map(([x, y, color, size]) => {
   const larger = Math.round(size * 1.25), extra = larger - size;
   return [x - extra / 2, y - extra * 1.2, color, larger];
 });
-export const TREES = [[35, 85, 150, 210, '#4acb59'], [1390, 50, 170, 225, '#4acb59'], [1440, 500, 130, 210, '#4acb59'], [-100, 620, 145, 210, '#4acb59'], [500, 805, 110, 155, '#4acb59']];
-export const CLOUDS = [[356, -310, 140, 60], [1155, -285, 145, 60]];
+export const TREES = [[35, 85, 150, 210, '#ffffff'], [1390, 50, 170, 225, '#ffffff'], [1440, 500, 130, 210, '#ffffff'], [-100, 620, 145, 210, '#ffffff'], [500, 805, 110, 155, '#ffffff']];
+export const CLOUDS = [[356, -310, 140, 60], [1155, -285, 145, 60], [760, -330, 120, 52], [1560, -300, 110, 48]];
 export const WORLD_PATH = 'M300 1020Q255 900 300 750T315 560Q280 466 440 475L1110 475Q1320 440 1280 610L1265 850Q1150 945 910 810T670 670Q560 610 570 500M815 500V320M800 665Q840 660 895 695';
 const rect = (x, y, w, h) => ({ x, y, w, h });
 export const PAINT_SURFACES = [

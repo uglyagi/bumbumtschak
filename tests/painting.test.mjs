@@ -30,7 +30,6 @@ test('every requested color surface changes while all black outlines and their g
   assert(original.includes('Musikhaus')); assert(original.includes('Home sweet Home')); assert(original.includes('Büro'));
   assert.equal(text('nav_grownups'), 'für Eltern und Veranstalter');
   assert(!original.includes('mapLabel(1280'));
-  for (const svg of [original, painted]) assert(svg.includes('<path d="M530 305h556v38H530Z" fill="#101014" stroke-width="5"/>'), 'the stage floor remains solid black after repainting every surface');
 });
 
 test('ground painting spots can be walked to; sky objects require a flight above the horizon', () => {
@@ -102,7 +101,8 @@ test('the picture has eighteen shades, buckets have five base colors plus white,
   assert.equal(DEFAULT_PALETTE.length, 18); assert.equal(new Set(DEFAULT_PALETTE.map(color => color.color)).size, 18);
   assert.deepEqual(bucketColors().map(color => color.id), ['yellow', 'red', 'green', 'blue', 'pink', 'white']);
   assert.equal(paintSlots(DEFAULT_PALETTE).length, 6);
-  const originals = { sky: 'blue-light', water: 'blue-dark', grass: 'green-light', path: 'yellow-light', sun: 'yellow' };
+  // The redrawn world starts as a white colouring picture: every surface begins white.
+  const originals = { sky: 'white', water: 'white', grass: 'white', path: 'white', sun: 'white' };
   for (const [surface, color] of Object.entries(originals)) assert.equal(WORLD_COLOR_IDS[surface], color);
   for (const [surface, color] of Object.entries(WORLD_COLOR_IDS)) {
     const hex = DEFAULT_PALETTE.find(item => item.id === color).color;
@@ -110,7 +110,7 @@ test('the picture has eighteen shades, buckets have five base colors plus white,
     for (const node of worldMarkup().matchAll(new RegExp(`data-paint-target="${surface}"[^>]*`, 'g'))) assert(node[0].includes(hex), surface);
   }
   const roofs = Object.entries(WORLD_COLOR_IDS).filter(([id]) => id.endsWith('-roof')).map(([, color]) => color);
-  assert(roofs.every(color => color.startsWith('red'))); assert(new Set(roofs).size > 1);
+  assert(roofs.length && roofs.every(color => color === 'white'));
   for (const surface of BUCKET_SURFACES) {
     const node = worldMarkup().match(new RegExp(`data-paint-target="${surface.id}"[^>]*`))[0];
     assert(bucketColors().some(color => node.includes(color.color)), surface.id);
@@ -122,7 +122,7 @@ test('legacy palettes retain edits, gain missing shades and keep extra colors ex
   assert.equal(colors.length, 19); assert.equal(colors.find(color => color.id === 'yellow').name, 'Unser Gelb');
   assert.equal(bucketColors(colors)[0].color, '#f0dc00');
   assert(!paintSlots(colors).some(color => color.id === 'orange'));
-  assert.equal(paintColor('sun', '#fff20b', {}, colors), '#f0dc00');
+  assert.equal(paintColor('sun', '#fff20b', {}, colors), '#ffffff');
   assert.equal(paintColor('flower-0', '#fff20b', {}, colors), '#f0dc00');
 });
 

@@ -462,7 +462,7 @@ for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space']]) {
   assert.equal(h.state.paint[flower.id], '#ff3935');
   h.state.position = { x: 1000, y: 600 }; h.frame(32);
   assert.equal(node(flower.id).style.color, '#ff3935', 'walking away restores the confirmed color');
-  assert.equal(node('grass').getAttribute('fill'), '#b5ed9b'); assert.equal(h.currentInteraction(), null);
+  assert.equal(node('grass').getAttribute('fill'), '#ffffff'); assert.equal(h.currentInteraction(), null);
   h.state.position = { ...flower.walk }; h.frame(48); h.showPanel('help');
   assert.equal(node(flower.id).style.color, '#ff3935', 'opening a panel clears the preview');
   h.closePanel(); h.frame(64); assert.equal(node(flower.id).style.color, '#fff20b');
@@ -472,7 +472,7 @@ for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space']]) {
   h.state.position = { ...painting.BUCKET_SURFACES.find(surface => surface.id === 'tree-0').walk }; h.frame(80);
   assert.equal(node('tree-0').style.color, '#fff20b');
   h.press(h.windowHandlers, h.event('Escape', 'Escape', h.game));
-  assert.equal(node('tree-0').style.color, '#4acb59'); assert.equal(h.state.paint['tree-0'], undefined);
+  assert.equal(node('tree-0').style.color, '#ffffff'); assert.equal(h.state.paint['tree-0'], undefined);
   assert.equal(h.state.paint.path, '#ff3935', 'bucket previews preserve the saved picture drawing');
 }
 console.log('PASS: bucket previews cover only trees and flowers, restore on movement and panels, commit on Enter/Space, reject repeated keys and clear on Escape.');
