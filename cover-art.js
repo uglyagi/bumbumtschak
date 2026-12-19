@@ -5,7 +5,8 @@ import { escapeXML } from './utils.js';
 import { dressedAnimalSymbol } from './hat-quest.js';
 const release = new URL(import.meta.url).searchParams.get('v');
 const imageSource = source => release && source.startsWith('assets/') ? source + '?v=' + release : source;
-export const bandSymbols = () => BAND.map(member => `<symbol id="band-${member.id}" viewBox="0 0 170 190"><image href="${escapeXML(member.image)}" width="170" height="190" preserveAspectRatio="xMidYMax meet"/></symbol>`).join('');
+// Die bisherigen Bandbilder sind vorerst entfernt, bis die neu gezeichnete Band fertig ist.
+export const bandSymbols = () => BAND.map(member => `<symbol id="band-${member.id}" viewBox="0 0 170 190"></symbol>`).join('');
 export const animalSymbols = () => ANIMALS.map(animal => {
   const image = (id, source) => `<symbol id="animal-${animal.id}${id}" viewBox="0 0 100 120"><image href="${escapeXML(imageSource(source))}" width="100" height="120" preserveAspectRatio="xMidYMax meet"/></symbol>`;
   return image('', animal.image) + image('-right', animal.imageRight) + image('-back', animal.imageBack) + image('-seated', animal.imageSeated)
