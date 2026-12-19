@@ -11,8 +11,8 @@ test('contacts live only in the compact mailbox room and keep every configured l
   assert.deepEqual(socialPads('social').map(pad => pad.id), contactLinks().map(link => link.id));
   assert(!worldMarkup().includes('data-social='));
   assert.equal((roomMarkup('social').match(/data-social=/g) || []).length, 5);
-  assert.equal(worldTouch({ x: 1375, y: 867 }), null);
-  assert.equal(nearbyInteraction('world', { x: 1375, y: 867 }, createCassetteState()).kind, 'enter-room');
+  assert.equal(worldTouch({ x: 1419, y: 851 }), null);
+  assert.equal(nearbyInteraction('world', { x: 1419, y: 851 }, createCassetteState()).kind, 'enter-room');
 });
 
 test('every contact and the exit can be reached inside the small room without crossing a wall', () => {

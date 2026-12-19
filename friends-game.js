@@ -2,7 +2,7 @@ import { WORLD, HOUSE_DOORS, canStand, move, planPath } from './game-core.js';
 import { GROUND_ROCKET } from './sky-world.js';
 import { TREES } from './painting.js';
 
-export const FRIEND_HIDEOUTS = [{ x: 105, y: 280 }, { x: 1475, y: 270 }, { x: 550, y: 960 }];
+export const FRIEND_HIDEOUTS = [{ x: 19, y: 200 }, { x: 1330, y: 330 }, { x: 617, y: 955 }];
 export const FRIEND_CAMP = { x: 1625, y: 940 };
 export const FRIEND_TENT = { x: 1450, y: 965 };
 export const FRIEND_CAMP_PLAYER = { x: 1710, y: 1020 };

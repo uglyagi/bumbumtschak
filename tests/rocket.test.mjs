@@ -21,14 +21,14 @@ test('landing requires free grass and a reachable place to step out', () => {
   assert.equal(canLandRocket({ x: 800, y: -100 }), false);
   assert.equal(canLandRocket({ x: 800, y: 1040 }), false, 'water cannot be a landing site');
   assert.equal(canLandRocket({ x: 800, y: 300 }), false, 'the stage cannot be a landing site');
-  assert.equal(canLandRocket({ x: 305, y: 430 }), false, 'the music house cannot be a landing site');
-  for (const point of [GROUND_ROCKET, { x: 800, y: 70 }, { x: 1100, y: 650 }, { x: 120, y: 450 }]) {
+  assert.equal(canLandRocket({ x: 229, y: 330 }), false, 'the music house cannot be a landing site');
+  for (const point of [GROUND_ROCKET, { x: 1400, y: 420 }, { x: 1100, y: 650 }, { x: 120, y: 450 }]) {
     assert(canLandRocket(point), JSON.stringify(point));
     const exit = rocketExitPosition(point);
     assert(exit && canStand(exit.x, exit.y, WORLD.radius, 'world', point));
   }
-  const parked = { x: 800, y: 70 };
-  assert(canStand(1130, 270, WORLD.radius, 'world', parked), 'the open route beside the stage remains clear after landing elsewhere');
+  const parked = { x: 1400, y: 420 };
+  assert(canStand(1260, 300, WORLD.radius, 'world', parked), 'the open route beside the stage remains clear after landing elsewhere');
 });
 
 test('the rendered flight keeps the selected animal inside and disables ground destinations', () => {

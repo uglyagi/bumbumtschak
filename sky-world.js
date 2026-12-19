@@ -1,7 +1,7 @@
 export const WORLD_BOUNDS = { left: -240, right: 1840, width: 2080 };
 export const ROCKET_SPEED = 255;
 export const SPACE_FLIGHT_SECONDS = 6.5;
-export const GROUND_ROCKET = { x: 365, y: 70 };
+export const GROUND_ROCKET = { x: 520, y: 70 };
 export const SPACE = { top: -7200, bottom: GROUND_ROCKET.y - ROCKET_SPEED * SPACE_FLIGHT_SECONDS, color: '#10152d' };
 export const SPACE_DARK_START = SPACE.bottom + 600;
 export const SKY = { top: SPACE_DARK_START + 240, bottom: 0, color: '#bde7ff', spawn: { x: 1060, y: -125 } };

@@ -45,8 +45,8 @@ test('the fifth-screen stroller throws one physical roll which must land and be 
 });
 
 test('the wooden outhouse has a heart door and an accessible automatic entrance left of the music house',()=>{
- assert(OUTHOUSE.x<0);assert(planPath(WORLD_SPAWN,OUTHOUSE.outside).length);assert(canStand(OUTHOUSE.x,520));assert(nearOuthouse({x:OUTHOUSE.x,y:520}));assert(!nearOuthouse(OUTHOUSE.outside));
- assert(!canStand(OUTHOUSE.x,450));const art=worldMarkup();assert(art.includes('id="outhouse-door"'));assert(art.includes('class="outhouse-heart"'));
+ assert(OUTHOUSE.x<0);assert(planPath(WORLD_SPAWN,OUTHOUSE.outside).length);assert(canStand(OUTHOUSE.x,OUTHOUSE.y));assert(nearOuthouse({x:OUTHOUSE.x,y:OUTHOUSE.y}));assert(!nearOuthouse(OUTHOUSE.outside));
+ assert(!canStand(OUTHOUSE.x,OUTHOUSE.y-70));const art=worldMarkup();assert(art.includes('id="outhouse-door"'));assert(art.includes('class="outhouse-heart"'));
 });
 
 

@@ -50,52 +50,50 @@ export const bucketColors = (palette = DEFAULT_PALETTE) => BUCKET_COLOR_IDS.map(
 export const paintSlots = (palette, page = 0) => bucketColors(palette).slice(page * PAINT_PAGE_SIZE, (page + 1) * PAINT_PAGE_SIZE).map((color, i) => ({ ...color, x: 1020 + i % 3 * 145, y: 790 + Math.floor(i / 3) * 110 }));
 export const paintPages = palette => Math.max(1, Math.ceil(bucketColors(palette).length / PAINT_PAGE_SIZE));
 export const FLOWERS = [
-  [445, 560, '#ffffff', 35], [105, 610, '#ffffff', 43], [1090, 595, '#ffffff', 40],
-  [1385, 600, '#ffffff', 33], [1030, 920, '#ffffff', 44], [640, 800, '#ffffff', 36],
-  [400, 940, '#ffffff', 36], [700, 955, '#ffffff', 50], [450, 255, '#ffffff', 38],
-  [1200, 150, '#ffffff', 40], [120, 350, '#ffffff', 32],
-  [245, 165, '#ffffff', 30], [430, 100, '#ffffff', 28], [505, 390, '#ffffff', 28],
-  [665, 540, '#ffffff', 32], [1115, 735, '#ffffff', 32], [1145, 940, '#ffffff', 30],
-  [185, 825, '#ffffff', 28], [1460, 425, '#ffffff', 32],
-  [-180, 290, '#ffffff', 35], [-160, 770, '#ffffff', 34], [1710, 360, '#ffffff', 35], [890, 900, '#ffffff', 38],
+  [257, 554, '#ffffff', 38], [1630, 488, '#ffffff', 30], [1001, 895, '#ffffff', 44], [385, 74, '#ffffff', 36],
+  [1221, 906, '#ffffff', 40], [1606, 683, '#ffffff', 28], [-46, 794, '#ffffff', 40], [798, 979, '#ffffff', 36],
+  [-210, 146, '#ffffff', 28], [1697, 953, '#ffffff', 36], [1759, 363, '#ffffff', 38], [-184, 621, '#ffffff', 32],
+  [403, 253, '#ffffff', 36], [716, 638, '#ffffff', 36], [-160, 472, '#ffffff', 36], [876, 877, '#ffffff', 30],
+  [1540, 690, '#ffffff', 28], [556, 409, '#ffffff', 36], [21, 691, '#ffffff', 40], [104, 511, '#ffffff', 44],
+  [-211, 358, '#ffffff', 40], [-29, 925, '#ffffff', 38], [1110, 575, '#ffffff', 30],
 ].map(([x, y, color, size]) => {
   const larger = Math.round(size * 1.25), extra = larger - size;
   return [x - extra / 2, y - extra * 1.2, color, larger];
 });
-export const TREES = [[35, 85, 150, 210, '#ffffff'], [1390, 50, 170, 225, '#ffffff'], [1440, 500, 130, 210, '#ffffff'], [-100, 620, 145, 210, '#ffffff'], [500, 805, 110, 155, '#ffffff']];
+export const TREES = [[-35, 40, 115, 165, '#ffffff'], [1700, 420, 135, 195, '#ffffff'], [1268, 150, 125, 180, '#ffffff'], [-215, 690, 140, 200, '#ffffff'], [565, 800, 110, 155, '#ffffff']];
 export const CLOUDS = [[356, -310, 140, 60], [1155, -285, 145, 60], [760, -330, 120, 52], [1560, -300, 110, 48]];
-export const WORLD_PATH = 'M300 1020Q255 900 300 750T315 560Q280 466 440 475L1110 475Q1320 440 1280 610L1265 850Q1150 945 910 810T670 670Q560 610 570 500M815 500V320M800 665Q840 660 895 695';
+export const WORLD_PATH = 'M600 640C600 530 760 448 930 450C1110 452 1262 535 1260 643C1258 748 1105 832 930 830C752 828 600 752 600 640M930 450C928 400 945 360 955 335M697 506C640 400 560 260 520 120M600 640C540 580 480 505 420 500M-110 335C0 380 150 425 236 448M230 372C232 450 330 500 420 500M420 500C395 650 440 850 470 1060M1163 506C1300 440 1460 440 1558 405M1225 728C1320 780 1360 840 1420 858';
 const rect = (x, y, w, h) => ({ x, y, w, h });
 export const PAINT_SURFACES = [
-  { id: 'radio-wall', key: 'paint_music_wall', bounds: rect(182, 365, 247, 105), walk: { x: 235, y: 525 } },
-  { id: 'radio-roof', key: 'paint_music_roof', bounds: rect(182, 342, 247, 23), walk: { x: 305, y: 300 } },
-  { id: 'concert-wall', key: 'paint_concert_wall', bounds: rect(1151, 340, 263, 138), walk: { x: 1200, y: 530 } },
-  { id: 'concert-roof', key: 'paint_concert_roof', bounds: rect(1144, 304, 277, 25), walk: { x: 1280, y: 275 } },
-  { id: 'home-wall', key: 'paint_home_wall', bounds: rect(722, 610, 156, 108), walk: { x: 800, y: 795 } },
-  { id: 'home-roof', key: 'paint_home_roof', bounds: rect(712, 578, 176, 32), walk: { x: 800, y: 550 } },
-  { id: 'office-wall', key: 'paint_office_wall', bounds: rect(196, 690, 208, 112), walk: { x: 300, y: 840 } },
-  { id: 'office-roof', key: 'paint_office_roof', bounds: rect(183, 650, 234, 40), walk: { x: 300, y: 615 } },
-  { id: 'stage-wall', key: 'paint_stage_wall', bounds: rect(530, 150, 555, 155), walk: { x: 640, y: 382 } },
-  { id: 'stage-roof', key: 'paint_stage_roof', bounds: rect(530, 96, 555, 57), walk: { x: 800, y: 70 } },
+  { id: 'radio-wall', key: 'paint_music_wall', bounds: rect(106, 177, 247, 105), walk: { x: 159, y: 337 } },
+  { id: 'radio-roof', key: 'paint_music_roof', bounds: rect(106, 154, 247, 23), walk: { x: 229, y: 112 } },
+  { id: 'concert-wall', key: 'paint_concert_wall', bounds: rect(1429, 178, 263, 138), walk: { x: 1478, y: 368 } },
+  { id: 'concert-roof', key: 'paint_concert_roof', bounds: rect(1422, 142, 277, 25), walk: { x: 1558, y: 113 } },
+  { id: 'home-wall', key: 'paint_home_wall', bounds: rect(852, 582, 156, 108), walk: { x: 930, y: 767 } },
+  { id: 'home-roof', key: 'paint_home_roof', bounds: rect(842, 550, 176, 32), walk: { x: 930, y: 522 } },
+  { id: 'office-wall', key: 'paint_office_wall', bounds: rect(96, 788, 208, 112), walk: { x: 200, y: 938 } },
+  { id: 'office-roof', key: 'paint_office_roof', bounds: rect(83, 748, 234, 40), walk: { x: 200, y: 713 } },
+  { id: 'stage-wall', key: 'paint_stage_wall', bounds: rect(672, 106, 555, 155), walk: { x: 782, y: 338 } },
+  { id: 'stage-roof', key: 'paint_stage_roof', bounds: rect(672, 52, 555, 57), walk: { x: 645, y: 110 } },
   // Small details are painted with a carried bucket; the mailbox belongs to the picture.
-  { id: 'radio-lower', key: 'paint_music_lower', bucket: true, bounds: rect(169, 419, 272, 70), walk: { x: 235, y: 535 } },
-  { id: 'home-door', key: 'paint_home_door', bucket: true, bounds: rect(781, 668, 38, 50), walk: { x: 800, y: 785 } },
-  { id: 'home-trim', key: 'paint_home_trim', bucket: true, bounds: rect(729, 651, 142, 36), walk: { x: 700, y: 679 } },
-  { id: 'office-door', key: 'paint_office_door', bucket: true, bounds: rect(280, 749, 40, 53), walk: { x: 300, y: 840 } },
-  { id: 'office-window-left', key: 'paint_office_window_left', bucket: true, bounds: rect(213, 747, 39, 32), walk: { x: 170, y: 773 } },
-  { id: 'office-window-right', key: 'paint_office_window_right', bucket: true, bounds: rect(348, 747, 39, 32), walk: { x: 430, y: 773 } },
-  { id: 'concert-door', key: 'paint_concert_door', bucket: true, bounds: rect(1258, 409, 48, 65), walk: { x: 1280, y: 555 } },
-  { id: 'concert-poster-left', key: 'paint_concert_poster_left', bucket: true, bounds: rect(1186, 399, 58, 51), walk: { x: 1197, y: 512 } },
-  { id: 'concert-poster-right', key: 'paint_concert_poster_right', bucket: true, bounds: rect(1324, 401, 56, 44), walk: { x: 1365, y: 510 } },
-  { id: 'help-sign', key: 'paint_help_sign', bucket: true, reach: 42, bounds: rect(955, 671, 90, 56), walk: { x: 950, y: 705 } },
-  { id: 'mailbox', key: 'paint_mailbox', bounds: rect(1324, 703, 120, 140), walk: { x: 1465, y: 835 } },
+  { id: 'radio-lower', key: 'paint_music_lower', bucket: true, bounds: rect(93, 231, 272, 70), walk: { x: 159, y: 347 } },
+  { id: 'home-door', key: 'paint_home_door', bucket: true, bounds: rect(911, 640, 38, 50), walk: { x: 930, y: 757 } },
+  { id: 'home-trim', key: 'paint_home_trim', bucket: true, bounds: rect(859, 623, 142, 36), walk: { x: 830, y: 651 } },
+  { id: 'office-door', key: 'paint_office_door', bucket: true, bounds: rect(180, 847, 40, 53), walk: { x: 200, y: 938 } },
+  { id: 'office-window-left', key: 'paint_office_window_left', bucket: true, bounds: rect(113, 845, 39, 32), walk: { x: 70, y: 871 } },
+  { id: 'office-window-right', key: 'paint_office_window_right', bucket: true, bounds: rect(248, 845, 39, 32), walk: { x: 330, y: 871 } },
+  { id: 'concert-door', key: 'paint_concert_door', bucket: true, bounds: rect(1536, 247, 48, 65), walk: { x: 1558, y: 393 } },
+  { id: 'concert-poster-left', key: 'paint_concert_poster_left', bucket: true, bounds: rect(1464, 237, 58, 51), walk: { x: 1475, y: 350 } },
+  { id: 'concert-poster-right', key: 'paint_concert_poster_right', bucket: true, bounds: rect(1602, 239, 56, 44), walk: { x: 1643, y: 348 } },
+  { id: 'help-sign', key: 'paint_help_sign', bucket: true, reach: 42, bounds: rect(1050, 651, 90, 56), walk: { x: 1045, y: 685 } },
+  { id: 'mailbox', key: 'paint_mailbox', bounds: rect(1368, 687, 120, 140), walk: { x: 1509, y: 819 } },
   { id: 'sun', key: 'paint_sun', bounds: rect(190, -300, 102, 106), walk: { x: 241, y: -159 }, reach: 55, sky: true },
   ...CLOUDS.map(([x, y, w, h], i) => ({ id: `cloud-${i}`, key: 'paint_cloud', bounds: rect(x, y, w, h), walk: { x: x + w / 2, y: y + h + 38 }, reach: 60, sky: true })),
-  ...TREES.map(([x, y, w, h], i) => ({ id: `tree-${i}`, key: 'paint_tree', bounds: rect(x, y, w, h * .71), walk: [{ x: 215, y: 200 }, { x: 1350, y: 160 }, { x: 1390, y: 610 }, { x: 75, y: 720 }, { x: 470, y: 875 }][i], reach: 65 })),
+  ...TREES.map(([x, y, w, h], i) => ({ id: `tree-${i}`, key: 'paint_tree', bounds: rect(x, y, w, h * .71), walk: [{ x: -62, y: 120 }, { x: 1680, y: 520 }, { x: 1330, y: 322 }, { x: -145, y: 882 }, { x: 680, y: 900 }][i], reach: 65 })),
   ...FLOWERS.map(([x, y, , size], i) => ({ id: `flower-${i}`, key: 'paint_flower', bounds: rect(x, y, size, size * .7), walk: { x: x + size / 2, y: y + size + 20 }, reach: 42 })),
   { id: 'water', key: 'paint_water', bounds: rect(WORLD_BOUNDS.left, 1025, WORLD_BOUNDS.width, 75), walk: { x: 800, y: 1005 }, reach: 55 },
-  { id: 'path', key: 'paint_path', walk: { x: 650, y: 650 }, ground: true },
-  { id: 'grass', key: 'paint_grass', walk: { x: 1000, y: 600 }, ground: true },
+  { id: 'path', key: 'paint_path', walk: { x: 600, y: 640 }, ground: true },
+  { id: 'grass', key: 'paint_grass', walk: { x: 760, y: 600 }, ground: true },
   { id: 'sky', key: 'paint_sky', walk: { x: 800, y: SKY.top + 230 }, ground: true, sky: true },
 ];
 export const BUCKET_SURFACES = PAINT_SURFACES.filter(surface => surface.bucket || /^(tree|flower)-/.test(surface.id));
@@ -109,17 +107,16 @@ export const canPaintSurface = (position, surface) => !!surface && !!surface.sky
 const pathSegments = [];
 const line = (a, b) => pathSegments.push([a, b]);
 const curve = (a, c, b) => { let previous = a; for (let i = 1; i <= 30; i++) { const t = i / 30, u = 1 - t, next = { x: u * u * a.x + 2 * u * t * c.x + t * t * b.x, y: u * u * a.y + 2 * u * t * c.y + t * t * b.y }; line(previous, next); previous = next; } };
-curve({ x: 300, y: 1020 }, { x: 255, y: 900 }, { x: 300, y: 750 });
-curve({ x: 300, y: 750 }, { x: 345, y: 600 }, { x: 315, y: 560 });
-curve({ x: 315, y: 560 }, { x: 280, y: 466 }, { x: 440, y: 475 });
-line({ x: 440, y: 475 }, { x: 1110, y: 475 });
-curve({ x: 1110, y: 475 }, { x: 1320, y: 440 }, { x: 1280, y: 610 });
-line({ x: 1280, y: 610 }, { x: 1265, y: 850 });
-curve({ x: 1265, y: 850 }, { x: 1150, y: 945 }, { x: 910, y: 810 });
-curve({ x: 910, y: 810 }, { x: 670, y: 675 }, { x: 670, y: 670 });
-curve({ x: 670, y: 670 }, { x: 560, y: 610 }, { x: 570, y: 500 });
-line({ x: 815, y: 500 }, { x: 815, y: 320 });
-curve({ x: 800, y: 665 }, { x: 840, y: 660 }, { x: 895, y: 695 });
+const cubic = (a, c1, c2, b) => { let previous = a; for (let i = 1; i <= 30; i++) { const t = i / 30, u = 1 - t, next = { x: u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x, y: u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y }; line(previous, next); previous = next; } };
+// The walkable road follows WORLD_PATH (absolute M, L, Q and C commands only).
+let cursor = null;
+for (const [, command, numbers] of WORLD_PATH.matchAll(/([MLQC])([^MLQC]*)/g)) {
+  const v = numbers.trim().split(/[\s,]+|(?=-)/).filter(Boolean).map(Number), point = i => ({ x: v[i], y: v[i + 1] });
+  if (command === 'L') line(cursor, point(0));
+  if (command === 'Q') curve(cursor, point(0), point(2));
+  if (command === 'C') cubic(cursor, point(0), point(2), point(4));
+  cursor = point(v.length - 2);
+}
 export function onPath(position) {
   return pathSegments.some(([a, b]) => {
     const dx = b.x - a.x, dy = b.y - a.y, t = Math.max(0, Math.min(1, ((position.x - a.x) * dx + (position.y - a.y) * dy) / (dx * dx + dy * dy || 1)));

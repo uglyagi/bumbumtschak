@@ -2,7 +2,7 @@ import { SPACE, SKY, GROUND_ROCKET, rocketBody, WORLD_BOUNDS } from './sky-world
 import { canStandChocolate, chocolatePath } from './chocolate.js';
 
 export const WORLD = { ...WORLD_BOUNDS, height: 1100, top: SPACE.top, radius: 18, speed: 205, cameraOffsetY: 38 };
-export const WORLD_SPAWN = { x: 650, y: 650 };
+export const WORLD_SPAWN = { x: 700, y: 776 };
 export const HOME_PICTURE = { x: 1010, y: 270, w: 200, h: 190 };
 export function touchingHomePicture(position) {
   // The displayed animal is 68 × 82 units, anchored at its feet.
@@ -10,40 +10,40 @@ export function touchingHomePicture(position) {
     && position.y + 5 >= HOME_PICTURE.y && position.y - 77 <= HOME_PICTURE.y + HOME_PICTURE.h;
 }
 export const OBSTACLES = [
-  { x: -147, y: 415, w: 110, h: 75 },
-  { x: 530, y: 110, w: 555, h: 223 },
-  { x: 170, y: 345, w: 270, h: 145 },
-  { x: 1150, y: 320, w: 260, h: 170 },
-  { x: 1317, y: 723, w: 120, h: 87 },
-  { x: 196, y: 690, w: 208, h: 112 },
-  { x: 722, y: 610, w: 156, h: 108 },
-  { x: 985, y: 726, w: 30, h: 30 },
-  { x: 55, y: 110, w: 112, h: 140 },
-  { x: 1420, y: 85, w: 110, h: 150 },
-  { x: 1460, y: 545, w: 85, h: 135 },
-  { x: -75, y: 670, w: 100, h: 120 },
-  { x: 520, y: 830, w: 75, h: 100 },
+  { x: -157, y: 195, w: 110, h: 75 },
+  { x: 672, y: 66, w: 555, h: 223 },
+  { x: 94, y: 157, w: 270, h: 145 },
+  { x: 1428, y: 158, w: 260, h: 170 },
+  { x: 1361, y: 707, w: 120, h: 87 },
+  { x: 96, y: 788, w: 208, h: 112 },
+  { x: 852, y: 582, w: 156, h: 108 },
+  { x: 1080, y: 706, w: 30, h: 30 },
+  { x: -20, y: 60, w: 86, h: 110 },
+  { x: 1725, y: 455, w: 87, h: 121 },
+  { x: 1290, y: 182, w: 80, h: 112 },
+  { x: -190, y: 727, w: 93, h: 133 },
+  { x: 580, y: 825, w: 75, h: 100 },
 ];
 export const STATIONS = [
-  { id: 'radio', label: 'Musikhaus', short: 'Musik hören', x: 305, y: 526, color: '#ff87ce' },
-  { id: 'concerts', label: 'Konzerte', short: 'Konzerte entdecken', x: 1280, y: 526, color: '#fff20b' },
-  { id: 'panda', label: 'Der Panda', short: 'Schlagzeug · BUM!', x: 640, y: 382, color: '#1d55ff' },
-  { id: 'parrot', label: 'Der Papagei', short: 'Bass & Gesang', x: 815, y: 382, color: '#ff3935' },
-  { id: 'croc', label: 'Das Krokodil', short: 'E-Gitarre · TSCHAK!', x: 1005, y: 382, color: '#40cea1' },
-  { id: 'social', label: 'Kontakt', short: 'Mit uns verbunden bleiben', x: 1375, y: 867, color: '#c9ced4' },
-  { id: 'grownups', label: 'Büro', short: 'Eltern & Veranstalter', x: 300, y: 840, color: '#fff20b' },
-  { id: 'wardrobe', label: 'Home sweet Home', short: 'Dein Tier wechseln und malen', x: 800, y: 752, color: '#ff87ce' },
-  { id: 'help', label: 'So geht’s', short: 'Die Steuerung entdecken', x: 1000, y: 705, color: '#fff20b' },
+  { id: 'radio', label: 'Musikhaus', short: 'Musik hören', x: 229, y: 338, color: '#ff87ce' },
+  { id: 'concerts', label: 'Konzerte', short: 'Konzerte entdecken', x: 1558, y: 364, color: '#fff20b' },
+  { id: 'panda', label: 'Der Panda', short: 'Schlagzeug · BUM!', x: 782, y: 338, color: '#1d55ff' },
+  { id: 'parrot', label: 'Der Papagei', short: 'Bass & Gesang', x: 957, y: 338, color: '#ff3935' },
+  { id: 'croc', label: 'Das Krokodil', short: 'E-Gitarre · TSCHAK!', x: 1147, y: 338, color: '#40cea1' },
+  { id: 'social', label: 'Kontakt', short: 'Mit uns verbunden bleiben', x: 1419, y: 851, color: '#c9ced4' },
+  { id: 'grownups', label: 'Büro', short: 'Eltern & Veranstalter', x: 200, y: 938, color: '#fff20b' },
+  { id: 'wardrobe', label: 'Home sweet Home', short: 'Dein Tier wechseln und malen', x: 930, y: 724, color: '#ff87ce' },
+  { id: 'help', label: 'So geht’s', short: 'Die Steuerung entdecken', x: 1095, y: 685, color: '#fff20b' },
   { id: 'rocket', label: 'Zum Himmel', short: 'Mit der Rakete hinauffliegen', x: GROUND_ROCKET.x, y: GROUND_ROCKET.y, color: '#bde7ff' },
 ];
 export const HOUSE_DOORS = [
-  { id: 'radio', x: 305, y: 526, halfWidth: 24, top: 506, bottom: 535, outside: { x: 305, y: 565 } },
-  { id: 'concerts', x: 1280, y: 526, halfWidth: 23, top: 506, bottom: 535, outside: { x: 1280, y: 565 } },
-  { id: 'wardrobe', x: 800, y: 752, halfWidth: 19, top: 733, bottom: 763, outside: { x: 800, y: 803 } },
+  { id: 'radio', x: 229, y: 338, halfWidth: 24, top: 318, bottom: 347, outside: { x: 229, y: 377 } },
+  { id: 'concerts', x: 1558, y: 364, halfWidth: 23, top: 344, bottom: 373, outside: { x: 1558, y: 403 } },
+  { id: 'wardrobe', x: 930, y: 724, halfWidth: 19, top: 705, bottom: 735, outside: { x: 930, y: 775 } },
 ];
 const WORLD_OBJECTS = [
-  { id: 'grownups', x: 196, y: 690, w: 208, h: 112 },
-  { id: 'help', x: 985, y: 726, w: 30, h: 30 },
+  { id: 'grownups', x: 96, y: 788, w: 208, h: 112 },
+  { id: 'help', x: 1080, y: 706, w: 30, h: 30 },
 ];
 export function worldTouch(position) {
   const door = HOUSE_DOORS.find(door => Math.abs(position.x - door.x) <= door.halfWidth && position.y >= door.top && position.y <= door.bottom);

@@ -3,13 +3,13 @@ import { fireworksMarkup, FIREWORK_SECONDS } from './fireworks.js';
 
 export const HAT_STAND = { id: 'hat-stand', scene: 'wardrobe', x: 700, y: 435 };
 export const HAT_HIDEOUTS = [
-  { id: 'left-tree', scene: 'world', x: 210, y: 275 },
-  { id: 'flowers', scene: 'world', x: 1060, y: 610 },
+  { id: 'left-tree', scene: 'world', x: -65, y: 160 },
+  { id: 'flowers', scene: 'world', x: 770, y: 640 },
   { id: 'river', scene: 'world', x: 1130, y: 995 },
-  { id: 'right-tree', scene: 'world', x: 1370, y: 280 },
-  { id: 'meadow', scene: 'world', x: 440, y: 855 },
+  { id: 'right-tree', scene: 'world', x: 1398, y: 240 },
+  { id: 'meadow', scene: 'world', x: 300, y: 975 },
   { id: 'path', scene: 'world', x: 1015, y: 870 },
-  { id: 'stage-side', scene: 'world', x: 1130, y: 200 },
+  { id: 'stage-side', scene: 'world', x: 1255, y: 240 },
   { id: 'concert-corner', scene: 'concerts', x: 430, y: 755 },
   { id: 'home-corner', scene: 'wardrobe', x: 915, y: 585 },
   { id: 'cloud-side', scene: 'sky', x: 650, y: -220 },

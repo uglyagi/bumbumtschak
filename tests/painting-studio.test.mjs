@@ -10,7 +10,7 @@ export const inCanvas = point => ({ x: CANVAS.x + (point.x - WORLD.left) * CANVA
 
 test('the brush can address every large color surface, while trees and flowers remain separate', () => {
   for (const surface of largeSurfaces) {
-    const p = surface.bounds ? { x: surface.bounds.x + surface.bounds.w / 2, y: surface.bounds.y + surface.bounds.h / 2 } : surface.id === 'path' ? { x: 650, y: 475 } : surface.id === 'grass' ? { x: 1000, y: 700 } : { x: 900, y: -150 };
+    const p = surface.bounds ? { x: surface.bounds.x + surface.bounds.w / 2, y: surface.bounds.y + surface.bounds.h / 2 } : surface.id === 'path' ? { x: 650, y: 475 } : surface.id === 'grass' ? { x: 1580, y: 600 } : { x: 900, y: -150 };
     assert.equal(studioSurfaceAt(inCanvas(p))?.id, surface.id, surface.id);
     assert.equal(studioInteraction(inCanvas(p), PALETTE)?.kind, 'studio-paint');
   }

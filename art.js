@@ -82,7 +82,7 @@ export function worldMarkup(paint = {}, painting = false, scene = 'world', rocke
   const c = { P, escape, text, fs: (key, max, width) => Math.min(max, width / (text(key).length * .6 || 1)), ink: id => readableInk(paintColor(id, '#ffffff', paint, PALETTE)) };
   const station = (id, label, content) => stationMarkup(id, label, content, activeGround);
   const flowers = FLOWERS;
-  const grass = [[175, 690], [480, 700], [1420, 520], [380, 230], [1170, 975], [650, 780], [890, 985], [1100, 265], [210, 1010], [-160, 490], [-100, 870], [1705, 625]];
+  const grass = [[1, 581], [859, 750], [1335, 110], [133, 641], [1664, 84], [1758, 808], [1525, 556], [497, 673], [732, 868], [1099, 987], [72, 976], [1631, 357], [375, 939], [-149, 950]];
   return `<svg id="world-svg" xmlns="http://www.w3.org/2000/svg" viewBox="60 120 1480 850" font-family="Trebuchet MS, Arial, sans-serif" aria-hidden="false" aria-label="${escape(text('world_title'))}" preserveAspectRatio="xMidYMid meet">
     ${defs()}
     <rect x="${WORLD.left}" y="${SKY.top}" width="${WORLD.width}" height="${WORLD.height - SKY.top}" ${P('sky', '#ffffff')}/>
@@ -100,11 +100,11 @@ export function worldMarkup(paint = {}, painting = false, scene = 'world', rocke
     ${TREES.map(([x, y, w, h, color], i) => `<use href="#tree" x="${x}" y="${y}" width="${w}" height="${h}" overflow="visible" ${P(`tree-${i}`, color, 'color')}/>`).join('')}
     ${STAGE_ART(c)}
     ${BAND.map((member, i) => {
-      const [x, y, width, height, labelX, labelWidth] = [[576, 171, 133, 150, 640, 155], [745, 170, 145, 161, 815, 185], [927, 164, 147, 164, 1002, 188]][i];
-      return station(member.id, text('action_member', { name: member.name }), `<use href="#band-${member.id}" x="${x}" y="${y}" width="${width}" height="${height}"/>${bandLabel(member, labelX, 365, labelWidth, member.sound)}`);
+      const [x, y, width, height, labelX, labelWidth] = [[718, 127, 133, 150, 782, 155], [887, 126, 145, 161, 957, 185], [1069, 120, 147, 164, 1144, 188]][i];
+      return station(member.id, text('action_member', { name: member.name }), `<use href="#band-${member.id}" x="${x}" y="${y}" width="${width}" height="${height}"/>${bandLabel(member, labelX, 321, labelWidth, member.sound)}`);
     }).join('')}
-    ${station('radio', text('sign_radio'), `${RADIO_ART(c)}<use href="#note" class="floating-note" x="448" y="340" width="33" height="44"/>`)}
-    <g id="outhouse" transform="translate(-100 520) scale(.75)">${OUTHOUSE_ART}</g>
+    ${station('radio', text('sign_radio'), `${RADIO_ART(c)}<use href="#note" class="floating-note" x="372" y="152" width="33" height="44"/>`)}
+    <g id="outhouse" transform="translate(-110 300) scale(.75)">${OUTHOUSE_ART}</g>
     ${station('concerts', text('sign_concerts'), CONCERTS_ART(c))}
     ${station('social', text('sign_social'), SOCIAL_ART(c))}
     ${station('grownups', text('sign_grownups'), GROWNUPS_ART(c))}

@@ -4,7 +4,7 @@ import { HOUSE_DOORS, WORLD, move, planPath } from './game-core.js';
 import { fireworksMarkup, FIREWORK_SECONDS } from './fireworks.js';
 
 const home = HOUSE_DOORS.find(door => door.id === 'wardrobe');
-export const RECEPTION_SPOTS = [{ x: 280, y: 100 }, { x: 440, y: 115 }, { x: 355, y: 185 }];
+export const RECEPTION_SPOTS = [{ x: 435, y: 100 }, { x: 595, y: 115 }, { x: 510, y: 185 }];
 export const receptionAway = reception => reception?.guests.filter(guest => !guest.home).map(guest => guest.id) || [];
 export function createReception(animals, pilot, rocket) {
   return { phase: 'arriving', elapsed: 0, partyTime: 0, fireworks: false, rocket: { ...rocket }, guests: animals.filter(animal => animal.id !== pilot).map((animal, i) => ({

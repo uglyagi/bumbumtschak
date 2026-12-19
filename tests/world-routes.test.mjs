@@ -14,7 +14,7 @@ assert.deepEqual(move(spawn, 0, 0, .04), spawn);
 for (const o of OBSTACLES) assert(!canStand(o.x + o.w / 2, o.y + o.h / 2), 'solid prop');
 assert(!canStand(0, 0)); assert(!canStand(1600, 1100));
 
-assert.equal(planPath(spawn, { x: 300, y: 400 }).length, 0, 'do not route into radio');
+assert.equal(planPath(spawn, { x: 229, y: 230 }).length, 0, 'do not route into radio');
 
 function follow(start, destination, scene = 'world') {
   const path = planPath(start, destination, scene);
@@ -45,6 +45,6 @@ for (let x = 100; x < 1600; x += 175) for (let y = 100; y < 1050; y += 155) {
 }
 const exit = { x: 800, y: 1020 };
 for (const start of [ROOM_SPAWN, ...ANIMAL_SPOTS, TOOLBOX_SPOT]) for (const end of [...ANIMAL_SPOTS, TOOLBOX_SPOT, exit]) { follow(start, end, 'wardrobe'); routes++; }
-follow({ x: 1270, y: 865 }, { x: 1500, y: 865 }); routes++;
-for (let x = 1415; x <= 1540; x += 5) assert(canStand(x, 280), 'the passage below the upper-right tree remains open');
+follow({ x: 1300, y: 900 }, { x: 1560, y: 900 }); routes++;
+for (let x = 1710; x <= 1795; x += 5) assert(canStand(x, 300), 'the passage beside the concert house remains open');
 console.log(`PASS: ${routes} complete walking routes, obstacle collisions, bounds, normalized diagonal speed, all ${STATIONS.length} outdoor stations and all four character choices with an exit.`);

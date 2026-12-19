@@ -257,7 +257,7 @@ for (const door of core.HOUSE_DOORS) {
   for (let i = 0; i < 50; i++) h.frame(++tick * 16);
   assert.equal(h.state.scene, 'world', 'touching a wall outside the doorway does not enter');
 }
-for (const [id, start, direction] of [['grownups', { x: 300, y: 850 }, 'ArrowUp'], ['help', { x: 1000, y: 690 }, 'ArrowDown']]) {
+for (const [id, start, direction] of [['grownups', { x: 200, y: 960 }, 'ArrowUp'], ['help', { x: 1095, y: 670 }, 'ArrowDown']]) {
   for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space'], ['Enter', 'NumpadEnter']]) {
     const h = await harness(); h.state.started = true; h.closePanel(); h.game.focus();
     h.state.position = { ...start }; h.state.keys.add(direction);
@@ -460,7 +460,7 @@ for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space']]) {
   h.state.position = { ...flower.walk }; h.frame(16);
   assert.equal(node(flower.id).style.color, '#fff20b', 'standing near a flower previews the held color');
   assert.equal(h.state.paint[flower.id], '#ff3935');
-  h.state.position = { x: 1000, y: 600 }; h.frame(32);
+  h.state.position = { x: 1580, y: 600 }; h.frame(32);
   assert.equal(node(flower.id).style.color, '#ff3935', 'walking away restores the confirmed color');
   assert.equal(node('grass').getAttribute('fill'), '#ffffff'); assert.equal(h.currentInteraction(), null);
   h.state.position = { ...flower.walk }; h.frame(48); h.showPanel('help');
@@ -733,7 +733,7 @@ for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space'], ['Enter', 'Numpad
   h.state.keys.add('ArrowLeft'); const beforeBrush = h.state.position.x; h.frame(32); h.frame(48); h.state.keys.clear();
   assert(h.state.position.x < beforeBrush, 'direction keys move the brush');
   for (const surface of studio.largeSurfaces) {
-    const p = surface.bounds ? { x: surface.bounds.x + surface.bounds.w / 2, y: surface.bounds.y + surface.bounds.h / 2 } : surface.id === 'path' ? { x: 650, y: 475 } : surface.id === 'grass' ? { x: 1000, y: 700 } : { x: 900, y: -150 };
+    const p = surface.bounds ? { x: surface.bounds.x + surface.bounds.w / 2, y: surface.bounds.y + surface.bounds.h / 2 } : surface.id === 'path' ? { x: 650, y: 475 } : surface.id === 'grass' ? { x: 1580, y: 600 } : { x: 900, y: -150 };
     h.state.position = { x: studio.CANVAS.x + (p.x - core.WORLD.left) * studio.CANVAS.scale, y: studio.CANVAS.y + (p.y + 380) * studio.CANVAS.scale };
     assert.equal(h.currentInteraction()?.id, surface.id);
     const before = h.state.paint[surface.id];
@@ -1095,7 +1095,7 @@ for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space']]) {
     assert.equal(h.currentInteraction()?.kind, 'paint'); assert.equal(h.state.paint[surface.id], undefined, 'approach is only a preview');
     const nodes = h.game.querySelectorAll('[data-paint-target="' + surface.id + '"]');
     for (const node of nodes) assert.equal(node.getAttribute(node.dataset.paintProperty), '#ff3935');
-    h.state.position = { x: 1000, y: 600 }; h.frame(++clock * 16);
+    h.state.position = { x: 1580, y: 600 }; h.frame(++clock * 16);
     for (const node of nodes) assert.notEqual(node.getAttribute(node.dataset.paintProperty), '#ff3935', 'walking away restores ' + surface.id);
     h.state.position = { ...surface.walk }; h.frame(++clock * 16); h.press(h.windowHandlers, h.event(key, code, h.game));
     assert.equal(h.state.paint[surface.id], '#ff3935'); assert.equal(h.state.scene, 'world'); assert(!h.modal.open);
@@ -1394,7 +1394,7 @@ console.log('PASS: the playing Beste Freunde cassette stays at full volume and a
 
 for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space'], ['Enter', 'NumpadEnter']]) {
   const h = await harness(false, 'cat'); h.game.focus(); let clock = 16;
-  h.state.position = { x: 1375, y: 867 }; h.frame(clock);
+  h.state.position = { x: 1419, y: 851 }; h.frame(clock);
   assert.equal(h.state.scene, 'world', 'standing in front of the mailbox never enters automatically');
   assert(!h.game.innerHTML.includes('data-social='), 'contact symbols are absent outdoors');
   h.press(h.windowHandlers, h.event(key, code, h.game, true)); assert.equal(h.state.scene, 'world');
@@ -1412,7 +1412,7 @@ for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space'], ['Enter', 'Numpad
   h.state.position = { x: 800, y: 960 }; h.state.keys.add('ArrowDown');
   while(h.state.scene === 'social' && clock < 2000) h.frame(clock += 16);
   h.state.keys.clear(); assert.equal(h.state.scene, 'world'); assert(!h.modal.open);
-  assert.equal(h.state.position.x, 1375); assert.equal(h.state.position.y, 905);
+  assert.equal(h.state.position.x, 1419); assert.equal(h.state.position.y, 889);
 }
 console.log('PASS: the mailbox requires a fresh Enter/Space/Numpad press, contains five working contact symbols and a letter, and has a visible automatic walking exit.');
 
@@ -1459,7 +1459,7 @@ console.log('PASS: the flight choices navigate vertically with Up/Down and launc
     h.state.position = { x: door.x, y: (door.top + door.bottom) / 2 };
     h.checkWorldTouch(); assert.equal(h.state.scene, 'world', 'automatic doors stay closed during tag');
   }
-  h.state.position = { x: 1375, y: 867 };
+  h.state.position = { x: 1419, y: 851 };
   for (const [key, code] of [['Enter', 'Enter'], [' ', 'Space']]) {
     h.press(h.windowHandlers, h.event(key, code, h.game)); assert.equal(h.state.scene, 'world', 'confirmation cannot enter the mailbox during tag');
   }

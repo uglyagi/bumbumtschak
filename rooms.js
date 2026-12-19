@@ -8,7 +8,7 @@ export const ROOMS = {
   radio: { color: '#ff87ce', station: 'radio' },
   concerts: { color: '#fff20b', station: 'concerts' },
   wardrobe: { color: '#ff87ce', station: 'wardrobe', spawn: { x: 800, y: 740 } },
-  social: { color: '#c9ced4', station: 'social', spawn: { x: 800, y: 940 }, outside: { x: 1375, y: 905 }, camera: { x: 800, y: 790, w: 720, h: 660 } },
+  social: { color: '#c9ced4', station: 'social', spawn: { x: 800, y: 940 }, outside: { x: 1419, y: 889 }, camera: { x: 800, y: 790, w: 720, h: 660 } },
 };
 export const ROOM_SPAWN = { x: 800, y: 870 };
 export const EXIT = { x: 800, y: 980 };
