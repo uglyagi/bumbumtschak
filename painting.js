@@ -66,7 +66,7 @@ export const WORLD_PATH = 'M600 640C600 530 760 448 930 450C1110 452 1262 535 12
 const rect = (x, y, w, h) => ({ x, y, w, h });
 export const PAINT_SURFACES = [
   { id: 'radio-wall', key: 'paint_music_wall', bounds: rect(106, 177, 247, 105), walk: { x: 159, y: 337 } },
-  { id: 'radio-roof', key: 'paint_music_roof', bounds: rect(106, 154, 247, 23), walk: { x: 229, y: 112 } },
+  { id: 'radio-roof', key: 'paint_music_roof', bounds: rect(134, 88, 192, 58), walk: { x: 100, y: 120 } },
   { id: 'concert-wall', key: 'paint_concert_wall', bounds: rect(1429, 178, 263, 138), walk: { x: 1478, y: 368 } },
   { id: 'concert-roof', key: 'paint_concert_roof', bounds: rect(1422, 142, 277, 25), walk: { x: 1558, y: 113 } },
   { id: 'home-wall', key: 'paint_home_wall', bounds: rect(852, 582, 156, 108), walk: { x: 930, y: 767 } },
